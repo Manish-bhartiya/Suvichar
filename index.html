@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Suvichar</title>
+
+    </head>
+    <body>
+        <h2>
+            आज का सुविचार ।
+        </h2>
+        <div id="suvichar"></div>
+        <form name="suvicharForm" onsubmit="handleSubmit(event)">
+            <input type="text" id="vichar" placeholder="Enter the Suvichar">
+            <button type="submit">submit</button>
+        </form>
+       <script>
+           let count = 0;
+
+           function handleSubmit(event){
+            event.preventDefault();
+            let input = document.getElementById("vichar");
+            const text = input.value.trim();
+
+
+            const p =  document.createElement("p");
+            p.innerText = text;
+
+            let suvichar = document.getElementById("suvichar");
+            suvichar.appendChild(p);
+            
+            
+            if(suvichar.children.length > 3){
+                suvichar.removeChild(suvichar.firstElementChild);
+            }
+            input.value = "";
+        }
+
+       </script>
+    </body>
+</html>
